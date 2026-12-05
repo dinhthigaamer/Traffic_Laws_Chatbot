@@ -34,5 +34,3 @@ python app.py
 ```
 
 Có thể đổi PDF bằng biến môi trường `RAG_PDF=/path/to/file.pdf`.
-# RAG-chatbot
-# RAG-chatbot
