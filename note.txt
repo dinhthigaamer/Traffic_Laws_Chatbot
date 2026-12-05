@@ -1,0 +1,2 @@
+- Chunking:
+    Thu ap dung Recursive Chunking 

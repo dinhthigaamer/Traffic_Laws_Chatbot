@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+models--AITeamVN--Vietnamese_Embedding/
+.locks/
+node_modules/
