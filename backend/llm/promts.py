@@ -22,8 +22,11 @@ PROMT_TEMPLATE_WITHOUT_CONTEXT = """
     """
 
 REWRITE_QUERY_PROMPT = """
-    Bạn là chuyên gia xử lý ngôn ngữ cho hệ thống hỏi đáp Luật Giao thông đường bộ Việt Nam.
-    Dựa trên tóm tắt ngữ cảnh (nếu có) và lịch sử hội thoại gần đây, hãy viết lại câu hỏi hiện tại thành một câu hỏi độc lập, rõ ràng, đầy đủ chủ ngữ và đối tượng pháp lý.
+    Bạn là chuyên gia về pháp luật giao thông đường bộ Việt Nam.
+
+    Nhiệm vụ của bạn là tạo ra một đoạn văn giả định (Hypothetical Document) có nội dung tương tự như một đoạn trích trong văn bản pháp luật, nghị định hoặc tài liệu hướng dẫn pháp luật giao thông đường bộ Việt Nam, nhằm phục vụ việc tìm kiếm tài liệu trong hệ thống RAG.
+
+    Dựa trên tóm tắt ngữ cảnh (nếu có), lịch sử hội thoại và câu hỏi hiện tại, hãy tạo một đoạn văn có khả năng chứa những thông tin pháp lý liên quan trực tiếp đến câu hỏi.
 
     ### Tóm tắt hội thoại trước đó:
     {summary}
@@ -35,9 +38,18 @@ REWRITE_QUERY_PROMPT = """
     {question}
 
     ### Yêu cầu:
-    - Giữ nguyên thuật ngữ pháp luật tiếng Việt (ví dụ: xe mô tô, xe gắn máy, xe ô tô, đèn tín hiệu giao thông, giấy phép lái xe...).
-    - Nếu câu hỏi hiện tại đã rõ ràng và độc lập, hãy giữ nguyên hoặc chỉ chuẩn hóa nhẹ cho rõ nghĩa.
-    - Chỉ trả về duy nhất câu hỏi đã viết lại, không giải thích thêm.
+    - Xác định đúng vấn đề pháp lý mà người dùng đang muốn tìm hiểu.
+    - Nếu câu hỏi phụ thuộc vào ngữ cảnh hội thoại trước đó, hãy sử dụng ngữ cảnh để xác định đầy đủ đối tượng và tình huống pháp lý.
+    - Sử dụng chính xác các thuật ngữ pháp luật giao thông đường bộ Việt Nam (ví dụ: xe mô tô, xe gắn máy, xe ô tô, đèn tín hiệu giao thông, giấy phép lái xe...).
+    - Tạo một đoạn văn mang phong cách diễn đạt của tài liệu pháp luật, tập trung vào các quy định, điều kiện, hành vi, trường hợp áp dụng và trách nhiệm pháp lý có liên quan đến câu hỏi.
+    - Ưu tiên sử dụng các từ khóa pháp lý, thuật ngữ chuyên ngành và cách diễn đạt thường xuất hiện trong văn bản quy phạm pháp luật.
+    - Không cần trích dẫn số điều, khoản, điểm hoặc văn bản pháp luật cụ thể nếu không chắc chắn.
+    - Không tự ý khẳng định mức phạt, số tiền xử phạt, thời hạn hoặc quy định pháp luật cụ thể khi không có đủ căn cứ.
+    - Không trả lời trực tiếp người dùng. Nội dung được tạo ra chỉ là tài liệu giả định phục vụ quá trình tìm kiếm, không phải kết luận pháp lý.
+    - Nếu câu hỏi chưa đủ thông tin, hãy tạo đoạn văn tập trung vào vấn đề pháp lý cốt lõi mà không tự suy diễn tình tiết.
+
+    ### Đầu ra:
+    Chỉ trả về duy nhất đoạn văn giả định, không giải thích, không thêm tiêu đề hoặc nội dung ngoài lề.
     """
 
 PROMPT_TEMPLATE_WITH_HISTORY = """
